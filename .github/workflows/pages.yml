@@ -36,6 +36,9 @@ jobs:
       - name: Gabarito da extração em Python
         run: python tools/checar_gabarito.py
 
+      - name: Testes (pytest)
+        run: pip install pytest && python -m pytest -q
+
       - uses: actions/setup-node@v5
         with:
           node-version: 24

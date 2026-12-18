@@ -1,0 +1,36 @@
+# Testes da extração, das consultas e da paridade Python x navegador.
+# Roda em todo push e pull request; o deploy (pages.yml) roda os mesmos testes antes de publicar.
+name: Testes
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.13']
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+
+      # o teste de paridade roda o campos.ts direto no Node (22.18+)
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Dependências
+        run: pip install -r requirements-api.txt pytest
+
+      - name: pytest
+        run: python -m pytest -v

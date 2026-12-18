@@ -9,7 +9,7 @@ const PADROES = {
   endereco: /IMOVEL:\s*(.+?)\.?\s*$/im,
   aluguel: /ALUGUEL:\s*R\$\s*([\d.]+)/i,
   vigencia_inicio: /VIGENCIA:\s*de\s*([\d/]+)/i,
-  vigencia_fim: /a\s*([\d/]+)\./i,
+  vigencia_fim: /VIGENCIA:\s*de\s*[\d/]+\s*a\s*([\d/]+)/i,
   indice_reajuste: /indice\s*([A-Z-]+)/i,
 }
 
@@ -21,6 +21,8 @@ export function extrairCampos(texto: string): { campos: Campos; confianca: numbe
     const achado = texto.match(PADROES[chave])
     campos[chave] = achado ? achado[1].trim() : null
   }
+  // só a parte inteira; o ponto de milhar sai ("R$ 1.800,00" -> "1800")
+  if (campos.aluguel !== null) campos.aluguel = campos.aluguel.replace(/\./g, '') || null
   // confiança: quantos campos a gente conseguiu achar?
   const achados = Object.values(campos).filter((v) => v !== null).length
   return { campos, confianca: Math.round((achados / Object.keys(PADROES).length) * 100) / 100 }

@@ -2,6 +2,7 @@
 
 > Passei um tempo cercado de contratos de locação numa operação imobiliária. A pergunta que mais se repetia era simples de fazer e chata de responder: "quais vencem esse trimestre?". Construí o lease-lens pra responder esse tipo de pergunta sozinho.
 
+[![Testes](https://github.com/Educofseal/lease-lens/actions/workflows/testes.yml/badge.svg)](https://github.com/Educofseal/lease-lens/actions/workflows/testes.yml)
 [![GitHub Pages](https://github.com/Educofseal/lease-lens/actions/workflows/pages.yml/badge.svg)](https://github.com/Educofseal/lease-lens/actions/workflows/pages.yml)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
 
@@ -49,6 +50,8 @@ A página conta a resposta como uma história de scroll: a pilha de contratos da
 ## O desafio que me prendeu
 Um regex de endereço parava no primeiro ponto e truncava "Av." silenciosamente — a extração marcava 100% de confiança com o dado **errado**. Isso me ensinou que "achou algo" não é "achou certo", e que score de confiança precisa evoluir pra validar conteúdo, não só presença.
 
+Os testes acharam mais dois do mesmo tipo: um aluguel escrito `R$ 1.800,00` virava `"1.800"` e quebrava ao salvar como número, e a data de fim era o primeiro `a 12.` do texto, então um endereço como "Quadra 12." podia virar o fim do contrato. Os dois casos agora têm teste.
+
 ## O que aprendi
 Extração de PDF na prática, regex para dados estruturados, modelagem em SQLite, SQL analítico, e arquitetura em camadas que separa domínio de interface.
 
@@ -92,6 +95,12 @@ Ela usa o build do componente versionado em `web/build`. Depois de mexer no fron
 cd web && VITE_MODO=estatico npm run build && cd ..
 python tools/exportar_estatico.py web/dist/data
 python -m http.server 4173 --directory web/dist
+```
+
+**Testes** (33, com pytest): extração, consultas com a data fixa, os 8 PDFs contra o gabarito e a paridade entre o Python e o `campos.ts` do navegador:
+```bash
+pip install pytest
+python -m pytest
 ```
 
 **Gabaritos** (Python e navegador):

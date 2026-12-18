@@ -19,9 +19,13 @@ def extrair_campos(texto):
     campos["locatario"] = _buscar(r"e\s*(.+?),\s*LOCATARIO", texto)
     # ate o fim da linha, sem o ponto final da frase (o "Av." do meio fica)
     campos["endereco"] = _buscar(r"(?m)IMOVEL:\s*(.+?)\.?\s*$", texto)
-    campos["aluguel"] = _buscar(r"ALUGUEL:\s*R\$\s*([\d.]+)", texto)
+    # so a parte inteira; o ponto de milhar sai ("R$ 1.800,00" -> "1800")
+    aluguel = _buscar(r"ALUGUEL:\s*R\$\s*([\d.]+)", texto)
+    campos["aluguel"] = (aluguel.replace(".", "") or None) if aluguel else None
     campos["vigencia_inicio"] = _buscar(r"VIGENCIA:\s*de\s*([\d/]+)", texto)
-    campos["vigencia_fim"] = _buscar(r"a\s*([\d/]+)\.", texto)
+    # a data de fim e a que vem depois do inicio, na clausula de vigencia
+    # (um "a 12." solto, como em "Quadra 12.", nao conta)
+    campos["vigencia_fim"] = _buscar(r"VIGENCIA:\s*de\s*[\d/]+\s*a\s*([\d/]+)", texto)
     campos["indice_reajuste"] = _buscar(r"indice\s*([A-Z\-]+)", texto)
 
     # confianca: quantos campos a gente conseguiu achar?
