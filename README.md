@@ -2,7 +2,14 @@
 
 > Passei um tempo cercado de contratos de locação numa operação imobiliária. A pergunta que mais se repetia era simples de fazer e chata de responder: "quais vencem esse trimestre?". Construí o lease-lens pra responder esse tipo de pergunta sozinho.
 
-`Python` · `pdfplumber` · `SQLite` · `regex` · `FastAPI` · `React` · `GSAP`
+[![GitHub Pages](https://github.com/Educofseal/lease-lens/actions/workflows/pages.yml/badge.svg)](https://github.com/Educofseal/lease-lens/actions/workflows/pages.yml)
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
+
+**[▶ Ver ao vivo: educofseal.github.io/lease-lens](https://educofseal.github.io/lease-lens/)**: 8 contratos sintéticos lidos, e um laboratório para testar um PDF seu (ele é lido no navegador e não sai do computador).
+
+[![A página do lease-lens: a pergunta "Quais vencem esse trimestre?" ao lado de uma pilha de contratos, com uma lupa destacando a data de fim da vigência](docs/demo.webp)](https://educofseal.github.io/lease-lens/)
+
+`Python` · `pdfplumber` · `SQLite` · `regex` · `FastAPI` · `React` · `TypeScript` · `GSAP`
 
 ---
 
@@ -24,8 +31,6 @@ Cada camada é isolada e testável sozinha — a extração não sabe que existe
 ```
 PDF ─► extract.py ─► fields.py ─► store.py (SQLite) ─► query.py ─► api.py (FastAPI) ─► web/ (React)
 ```
-
-**Ao vivo: [educofseal.github.io/lease-lens](https://educofseal.github.io/lease-lens/)**
 
 A interface web (`web/`, React + Vite + GSAP) é a mesma em três lugares:
 - **GitHub Pages (site publicado):** estático e sempre no ar. A cada push, um GitHub Action roda o pipeline Python e exporta a carteira para JSON. As contas de vencimento rodam no navegador, na data de quem visita. O PDF enviado no laboratório é lido no próprio navegador ([pdf.js](https://mozilla.github.io/pdf.js/) + `web/src/lib/campos.ts`, espelho dos regex do `fields.py`) e não sai do computador.
